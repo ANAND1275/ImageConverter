@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ filter_name|title }} - Image Filters</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui@2.3.3/dist/semantic.min.css">
+    <script src="https://code.jquery.com/jquery-3.1.1.min.js"
+        integrity="sha256-hVVnYaiADRTO2PzUGmuLJr8BLUSjGIZsDYGmIJLv2b8="
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/semantic-ui@2.3.3/dist/semantic.min.js"></script>
+    <style>
+        body { background-color: #f5f7fa; }
+        .preview-img { max-width: 100%; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+    <div class="ui container" style="padding-top: 30px; padding-bottom: 40px;">
+        <div class="ui clearing segment">
+            <a href="/menu" class="ui left floated basic button">← Back to Menu</a>
+            <h2 class="ui center aligned header" style="margin-top: 0;">{{ filter_name|title }} Filter</h2>
+            <a href="/logout" class="ui right floated red button">Logout</a>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="ui {{ 'red' if category=='error' else 'green' }} message">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="ui centered grid" style="margin-top: 20px;">
+            <div class="eight wide column">
+                <div class="ui segment">
+                    <form id="filterForm" method="post" action="/process/{{ filter_type }}" enctype="multipart/form-data">
+                        <div class="field" style="text-align:center;">
+                            <label style="font-size: 1.2em; margin-bottom: 12px; display:block;">Upload an Image</label>
+                            <input type="file" id="imageInput" name="image" accept="image/*" style="display:none;">
+                            <button type="button" class="ui huge primary button" onclick="document.getElementById('imageInput').click()">
+                                <i class="upload icon"></i> Choose Image
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        {% if result_image %}
+        <div class="ui centered grid" style="margin-top: 30px;">
+            <div class="eight wide column">
+                <div class="ui segment" style="text-align:center;">
+                    <h3 class="ui header">Result</h3>
+                    <img class="preview-img" src="/{{ result_image }}" alt="Filtered Image">
+                    <div style="margin-top: 20px;">
+                        <a href="/{{ result_image }}" download>
+                            <button class="ui green button">
+                                <i class="download icon"></i> Download
+                            </button>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <script>
+        document.getElementById('imageInput').onchange = function() {
+            if (this.files.length > 0) {
+                document.getElementById('filterForm').submit();
+            }
+        };
+    </script>
+</body>
+</html>
+

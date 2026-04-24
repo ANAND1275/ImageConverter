@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Menu - Image Filters</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui@2.3.3/dist/semantic.min.css">
+    <script src="https://code.jquery.com/jquery-3.1.1.min.js"
+        integrity="sha256-hVVnYaiADRTO2PzUGmuLJr8BLUSjGIZsDYGmIJLv2b8="
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/semantic-ui@2.3.3/dist/semantic.min.js"></script>
+    <style>
+        body { background-color: #f5f7fa; }
+        .filter-card {
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .filter-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+    </style>
+</head>
+<body>
+    <div class="ui container" style="padding-top: 40px;">
+        <div class="ui grid">
+            <div class="sixteen wide column">
+                <div class="ui clearing segment">
+                    <h2 class="ui left floated header">Image Filters</h2>
+                    <a href="/logout" class="ui right floated red button">Logout</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="ui four stackable cards" style="margin-top: 20px;">
+            <a class="ui card filter-card" href="/filter/cartoon">
+                <div class="image" style="background: linear-gradient(45deg, #f6d365 0%, #fda085 100%); height: 160px; display:flex; align-items:center; justify-content:center;">
+                    <i class="large magic icon" style="font-size: 48px; color: white;"></i>
+                </div>
+                <div class="content">
+                    <div class="header">Cartoonize</div>
+                    <div class="description">Transform your photo into a cartoon using AI.</div>
+                </div>
+            </a>
+
+            <a class="ui card filter-card" href="/filter/sketch">
+                <div class="image" style="background: linear-gradient(45deg, #a18cd1 0%, #fbc2eb 100%); height: 160px; display:flex; align-items:center; justify-content:center;">
+                    <i class="large pencil alternate icon" style="font-size: 48px; color: white;"></i>
+                </div>
+                <div class="content">
+                    <div class="header">Sketch</div>
+                    <div class="description">Convert your image into a pencil sketch.</div>
+                </div>
+            </a>
+
+            <a class="ui card filter-card" href="/filter/pencil">
+                <div class="image" style="background: linear-gradient(45deg, #84fab0 0%, #8fd3f4 100%); height: 160px; display:flex; align-items:center; justify-content:center;">
+                    <i class="large paint brush icon" style="font-size: 48px; color: white;"></i>
+                </div>
+                <div class="content">
+                    <div class="header">Pencil</div>
+                    <div class="description">Detailed pencil art effect with shading.</div>
+                </div>
+            </a>
+
+            <a class="ui card filter-card" href="/filter/rainbow">
+                <div class="image" style="background: linear-gradient(45deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%); height: 160px; display:flex; align-items:center; justify-content:center;">
+                    <i class="large rainbow icon" style="font-size: 48px; color: white;"></i>
+                </div>
+                <div class="content">
+                    <div class="header">Rainbow</div>
+                    <div class="description">Apply a vibrant rainbow color filter.</div>
+                </div>
+            </a>
+        </div>
+    </div>
+</body>
+</html>
+
